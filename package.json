@@ -1,0 +1,44 @@
+{
+  "name": "agora-redhat-rag-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agora Conversational AI + Red Hat OpenShift AI (Milvus) RAG Demo",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "setup": "tsx scripts/setup-milvus.ts",
+    "seed": "tsx scripts/seed-data.ts",
+    "milvus:up": "docker compose -f docker/milvus-docker-compose.yaml up -d",
+    "milvus:down": "docker compose -f docker/milvus-docker-compose.yaml down"
+  },
+  "dependencies": {
+    "@heygen/streaming-avatar": "^2.1.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.0",
+    "@types/three": "^0.184.0",
+    "agora-agent-server-sdk": "^1.3.2",
+    "agora-rtc-sdk-ng": "^4.24.3",
+    "agora-rtm": "^2.2.4",
+    "agora-token": "^2.0.5",
+    "@zilliz/milvus2-sdk-node": "^2.4.9",
+    "lucide-react": "^1.8.0",
+    "next": "15.3.1",
+    "openai": "^4.77.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "three": "^0.184.0",
+    "wawa-lipsync": "^0.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "dotenv": "^17.4.2",
+    "tailwindcss": "^4.2.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3"
+  }
+}

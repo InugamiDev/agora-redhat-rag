@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #099DFD;
+  --blue-dark: #0077CC;
+  --blue-light: #E8F4FD;
+  --blue-bg: #F0F7FF;
+  --red: #EA2328;
+  --bg: #F8FAFC;
+  --fg: #0F172A;
+  --muted: #64748B;
+  --muted-light: #94A3B8;
+  --border: #E2E8F0;
+  --card: #FFFFFF;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.orb-backdrop {
+  background: radial-gradient(ellipse at center, #0F172A 0%, #020617 100%);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.fade-in { animation: fadeIn 0.35s ease-out; }
+.soft-pulse { animation: softPulse 2s ease-in-out infinite; }
+
+/* Card interaction polish */
+a:hover .card-arrow {
+  opacity: 1 !important;
+  transform: translateX(2px);
+}
+
+/* Smooth scrollbar for debug panels */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.4); }
+
+/* Focus visible for accessibility */
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
